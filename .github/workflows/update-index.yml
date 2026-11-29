@@ -1,0 +1,28 @@
+name: 최신 주보로 index 갱신
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "20*/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: index.html 생성
+        run: python3 .github/scripts/update_index.py
+      - name: 변경 사항 커밋
+        run: |
+          if [ -n "$(git status --porcelain index.html)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add index.html
+            git commit -m "index.html: 최신 주보로 자동 갱신"
+            git push
+          fi
