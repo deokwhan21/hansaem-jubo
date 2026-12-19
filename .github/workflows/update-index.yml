@@ -1,10 +1,7 @@
-name: 최신 주보로 index 갱신
+name: 최신 주보로 index 갱신 (수동 전용)
 
+# 자동 push 트리거 비활성화: 로컬에서 해당 날짜 HTML과 index.html을 직접 반영해 충돌 방지
 on:
-  push:
-    branches: [main]
-    paths:
-      - "20*/**"
   workflow_dispatch:
 
 permissions:
